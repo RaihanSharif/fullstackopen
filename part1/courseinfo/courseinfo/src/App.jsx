@@ -16,11 +16,7 @@ const Content = ({ parts }) => {
     );
 };
 
-const Total = ({ parts }) => {
-    const total = parts.reduce((acc, curr) => {
-        return acc + curr.exercises;
-    }, 0);
-
+const Total = ({ total }) => {
     return <p>Number of exercises {total}</p>;
 };
 
@@ -43,11 +39,12 @@ const App = () => {
         ],
     };
 
+    const total = course.parts.reduce((acc, curr) => acc + curr.exercises, 0);
     return (
         <div>
             <Header course={course.name}></Header>
             <Content parts={course.parts} />
-            <Total parts={course.parts} />
+            <Total total={total} />
         </div>
     );
 };
